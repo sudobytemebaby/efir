@@ -1,5 +1,10 @@
 # Efir 🛰️
 
+[![CI](https://github.com/sudobytemebaby/efir/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/sudobytemebaby/efir/actions/workflows/ci.yml)
+[![Go version](https://img.shields.io/github/go-mod/go-version/sudobytemebaby/efir/main?filename=go.work&logo=go&label=Go&color=00ADD8)](go.work)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](compose.yml)
+[![Development](https://img.shields.io/badge/status-development-yellow)](#roadmap)
+
 A self-hostable messenger built with Go microservices. One job: let people communicate via text and voice, reliably.
 
 Efir follows the Unix philosophy -- do one thing and do it well. No built-in store, no crypto wallet, no social feed. Just messaging and calls. In future.
