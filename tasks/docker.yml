@@ -15,7 +15,7 @@ tasks:
       - docker compose down
 
   ps:
-    desc: Show status of all containers
+    desc: Show status of all services
     cmds:
       - docker compose ps
 
@@ -34,19 +34,19 @@ tasks:
       - docker compose restart {{.SERVICE}}
 
   infra:up:
-    desc: Start infrastructure only (postgres, nats, valkey, traefik)
+    desc: Start infrastructure only (postgres, nats, valkey, nginx)
     cmds:
-      - docker compose up -d postgres nats valkey traefik
+      - docker compose up -d postgres nats valkey nginx
 
   infra:down:
     desc: Stop infrastructure
     cmds:
-      - docker compose stop postgres nats valkey traefik
+      - docker compose stop postgres nats valkey nginx
 
   obs:up:
     desc: Start infrastructure + observability stack
     cmds:
-      - docker compose --profile observability up -d postgres nats valkey traefik otel-collector prometheus loki tempo grafana
+      - docker compose --profile observability up -d postgres nats valkey nginx otel-collector prometheus loki tempo grafana
 
   obs:down:
     desc: Stop observability stack

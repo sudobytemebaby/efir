@@ -1,0 +1,14 @@
+stages:
+  - validate
+  - proto
+  - test
+  - deploy
+
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+
+include:
+  - local: ".gitlab/ci/validate.yml"
+  - local: ".gitlab/ci/proto.yml"
+  - local: ".gitlab/ci/go.yml"
+  - local: ".gitlab/ci/build.yml"

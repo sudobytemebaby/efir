@@ -10,16 +10,16 @@
 !.env.example
 
 # -----------------------------------------------------------------------------
-# Docker
+# Docker / Compose
 # -----------------------------------------------------------------------------
-docker-compose.dev.yml
-deploy/compose/docker-compose.dev.yml
-!deploy/compose/docker-compose.dev.example.yml
+compose.dev.yml
+deploy/compose/compose.dev.yml
+!deploy/compose/compose.dev.example.yml
 
 # -----------------------------------------------------------------------------
 # SSL certificates
 # -----------------------------------------------------------------------------
-infra/traefik/certs/
+infra/nginx/certs/
 
 # -----------------------------------------------------------------------------
 # Go build artifacts

@@ -23,7 +23,7 @@ tasks:
     cmds:
       - docker network create efir-network || true
       - cp -n .env.example .env || true
-      - cp -n deploy/compose/docker-compose.dev.example.yml deploy/compose/docker-compose.dev.yml || true
+      - cp -n deploy/compose/compose.dev.example.yml deploy/compose/compose.dev.yml || true
       - git config core.hooksPath .githooks
       - task: tools
 
