@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check for Dockerfiles
+      - name: Check for Containerfiles
         id: check
         run: bash .github/scripts/check-dockerfiles.sh
 

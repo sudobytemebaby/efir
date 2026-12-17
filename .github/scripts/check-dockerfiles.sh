@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Checks whether any Dockerfiles exist under services/.
-# Writes has_dockerfiles=true|false to GITHUB_OUTPUT if set, otherwise prints to stdout.
+# Checks for Containerfiles used to build the service images.
+# Retains the has_dockerfiles output expected by the GitHub workflow.
 set -euo pipefail
 
-if find services/ -name "Dockerfile" 2>/dev/null | grep -q .; then
-  echo "Dockerfiles found."
-  [ -n "${GITHUB_OUTPUT:-}" ] && echo "has_dockerfiles=true" >> "$GITHUB_OUTPUT"
-else
-  echo "No Dockerfiles found, skipping."
-  [ -n "${GITHUB_OUTPUT:-}" ] && echo "has_dockerfiles=false" >> "$GITHUB_OUTPUT"
+has_dockerfiles=false
+for containerfile in services/*/Containerfile; do
+  if [ -f "$containerfile" ]; then
+    has_dockerfiles=true
+    break
+  fi
+done
+
+printf 'has_dockerfiles=%s\n' "$has_dockerfiles"
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'has_dockerfiles=%s\n' "$has_dockerfiles" >> "$GITHUB_OUTPUT"
 fi
