@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    uses: ./.github/workflows/_validate.yml
+
+  proto:
+    uses: ./.github/workflows/_proto.yml
+
+  go:
+    needs: [validate, proto]
+    uses: ./.github/workflows/_go.yml
+    with:
+      has-proto: ${{ needs.proto.outputs.has-proto }}
+
+  build:
+    needs: go
+    uses: ./.github/workflows/_build.yml

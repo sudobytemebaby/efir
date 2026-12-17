@@ -1,19 +1,17 @@
 #!/usr/bin/env bash
 # Validates commit messages against Conventional Commits format.
-# Translates GitLab CI variables into the range expected by the validator.
+# Required env vars: EVENT_NAME, PR_BASE_SHA, PR_HEAD_SHA, PUSH_BEFORE_SHA, CURRENT_SHA
 set -euo pipefail
 
 PATTERN='^(feat|fix|infra|refactor|test|docs|ci|style|chore)(\([a-z0-9-]+\))?: \S.{0,99}$'
 ZERO_SHA='0000000000000000000000000000000000000000'
 
-if [ -n "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-}" ]; then
-  range="$CI_MERGE_REQUEST_DIFF_BASE_SHA..$CI_COMMIT_SHA"
-elif [ -n "${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-}" ] && [ -n "${CI_MERGE_REQUEST_TARGET_BRANCH_SHA:-}" ]; then
-  range="$CI_MERGE_REQUEST_TARGET_BRANCH_SHA..$CI_MERGE_REQUEST_SOURCE_BRANCH_SHA"
-elif [ -n "${CI_COMMIT_BEFORE_SHA:-}" ] && [ "$CI_COMMIT_BEFORE_SHA" != "$ZERO_SHA" ]; then
-  range="$CI_COMMIT_BEFORE_SHA..$CI_COMMIT_SHA"
+if [ "$EVENT_NAME" = "pull_request" ]; then
+  range="$PR_BASE_SHA..$PR_HEAD_SHA"
+elif [ -n "$PUSH_BEFORE_SHA" ] && [ "$PUSH_BEFORE_SHA" != "$ZERO_SHA" ]; then
+  range="$PUSH_BEFORE_SHA..$CURRENT_SHA"
 else
-  range="$CI_COMMIT_SHA^..$CI_COMMIT_SHA"
+  range="$CURRENT_SHA^..$CURRENT_SHA"
 fi
 
 echo "Validating commits in range: $range"

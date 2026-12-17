@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Runs golangci-lint across all modules in the Go workspace.
-# Requires: golangci-lint on PATH.
+# Requires: golangci-lint on PATH, GITHUB_WORKSPACE set (or run from repo root).
 set -euo pipefail
 
-ROOT="$(git rev-parse --show-toplevel)"
+ROOT="${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}"
 CONFIG="$ROOT/.golangci.yml"
 
 echo "Running golangci-lint with config: $CONFIG"
